@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>LoveVibe — Admin</title>
+<link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+<div class="admin-bg"><canvas id="matrix"></canvas></div>
+
+<div id="loginScreen" class="login-screen">
+  <div class="lock-wrap">
+    <div class="safe-door">
+      <div class="safe-lock">
+        <div class="lock-ring"></div>
+        <div class="lock-core">🔒</div>
+      </div>
+    </div>
+    <h2 class="glitch">ADMIN PANEL</h2>
+    <p>ENTER PASSWORD</p>
+    <input id="passwordInput" type="password" placeholder="Enter Password..."/>
+    <button id="loginBtn">🛡️ LOGIN</button>
+    <p id="loginError" class="error"></p>
+  </div>
+</div>
+
+<div id="adminMain" class="admin-main hidden">
+  <header class="admin-header">
+    <div>🛡️ <strong>ADMIN PANEL</strong></div>
+    <div class="status">
+      <span class="dot"></span> SERVER ONLINE
+      <span class="siren">🔴 SECURITY ACTIVE</span>
+    </div>
+  </header>
+  <h3 id="photoCount">Files: 0</h3>
+  <div id="fileGrid" class="file-grid"></div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

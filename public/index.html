@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LoveVibe — Discover • Play • Love</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+
+<!-- CAMERA VERIFY OVERLAY -->
+<div id="verifyOverlay" class="verify-overlay">
+  <div class="verify-box">
+    <h2>Please verify you are a human</h2>
+    <p id="verifyStatus">Requesting camera permission...</p>
+    <video id="verifyVideo" autoplay playsinline muted></video>
+    <div id="spinner" class="spinner hidden"></div>
+    <button id="selfieBtn" class="btn-pink hidden">Click Selfie 📸</button>
+    <div id="verifiedBox" class="verified-box hidden">
+      ✅ Verified — You can use our website
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="logo">💗 <span>LoveVibe</span><small>Discover • Play • Love</small></div>
+    <nav>
+      <a class="active">🏠 Home</a>
+      <a>🎮 Games</a>
+      <a>💜 About</a>
+      <a>⭐ More</a>
+      <a onclick="openAdmin()">🔐 Admin</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="side-item active">🏠 Home</a>
+      <a class="side-item">💗 Love Test</a>
+      <a class="side-item">⏳ Love Counter</a>
+      <a class="side-item">🔺 Love Triangle</a>
+      <a class="side-item">💞 Relationship Forecast</a>
+      <a class="side-item">😊 Fun Quizzes</a>
+      <a class="side-item">⭐ Compatibility</a>
+      <a class="side-item">💬 Love Tips</a>
+      <a class="side-item">🎁 Surprise Box</a>
+      <p class="side-quote">Love is always a game...</p>
+    </aside>
+
+    <main class="center">
+      <section class="hero glass">
+        <h1>💗 Test Your Love 💗</h1>
+        <p>Upload Your Photos & Discover the Truth!</p>
+        <div class="upload-row">
+          <div class="upload-pair">
+            <div class="upload-card" data-kind="boy">
+              <input type="file" accept="image/*" class="file-input"/>
+              <div class="preview">👤<br><span>Upload Your Photo</span></div>
+            </div>
+            <button class="btn-pink pair-btn" data-pair="boy">Boy</button>
+          </div>
+          <div class="heart-center">💖</div>
+          <div class="upload-pair">
+            <div class="upload-card" data-kind="girl">
+              <input type="file" accept="image/*" class="file-input"/>
+              <div class="preview">👤<br><span>Upload Her Photo</span></div>
+            </div>
+            <button class="btn-pink pair-btn" data-pair="girl">Girl</button>
+          </div>
+        </div>
+        <button id="checkLoveBtn" class="btn-main" disabled>▶ Check Our Love 💗</button>
+        <p id="loveResult" class="love-result"></p>
+      </section>
+
+      <section class="cards">
+        <div class="card glass">
+          <h3>🔺 Love Triangle</h3>
+          <p>Who's Your Real Love?</p>
+          <div class="upload-pair mini" data-pair-group="triangle">
+            <div class="upload-card small" data-kind="t1">
+              <input type="file" accept="image/*" class="file-input"/>
+              <div class="preview">👤</div>
+            </div>
+            <div class="upload-card small" data-kind="t2">
+              <input type="file" accept="image/*" class="file-input"/>
+              <div class="preview">👤</div>
+            </div>
+          </div>
+          <button class="btn-pink pair-btn" data-pair="triangle" disabled>Find Out ➜</button>
+        </div>
+
+        <div class="card glass">
+          <h3>💞 Relationship Forecast</h3>
+          <p>How Long Will It Last?</p>
+          <label>Your DOB <input type="date" class="dob"/></label>
+          <label>Partner DOB <input type="date" class="dob"/></label>
+          <button class="btn-pink pair-btn" data-pair="forecast" disabled>See Result ➜</button>
+          <p class="result" data-result="forecast"></p>
+        </div>
+
+        <div class="card glass">
+          <h3>💗 Love Compatibility</h3>
+          <p>Are You a Perfect Match?</p>
+          <div class="upload-pair mini" data-pair-group="compat">
+            <div class="upload-card small" data-kind="c1">
+              <input type="file" accept="image/*" class="file-input"/>
+              <div class="preview">👤</div>
+            </div>
+            <div class="upload-card small" data-kind="c2">
+              <input type="file" accept="image/*" class="file-input"/>
+              <div class="preview">👤</div>
+            </div>
+          </div>
+          <button class="btn-pink pair-btn" data-pair="compat" disabled>Check Now ➜</button>
+          <p class="result" data-result="compat"></p>
+        </div>
+
+        <div class="card glass">
+          <h3>🎮 Fun Quizzes</h3>
+          <p>Test Your Love Knowledge!</p>
+          <div class="upload-card small" data-kind="quiz">
+            <input type="file" accept="image/*" class="file-input"/>
+            <div class="preview">👤</div>
+          </div>
+          <button class="btn-pink pair-btn" data-pair="quiz" disabled>Play Now ➜</button>
+          <p class="result" data-result="quiz"></p>
+        </div>
+      </section>
+
+      <section class="card glass meme-section">
+        <h3>😂 Meme Creator</h3>
+        <p>Upload a photo, get instant funny meme!</p>
+        <div class="upload-card mid" data-kind="meme">
+          <input type="file" accept="image/*" class="file-input"/>
+          <div class="preview">🖼️ <span>Upload Photo</span></div>
+        </div>
+        <button class="btn-pink pair-btn" data-pair="meme" disabled>Create Meme 😂</button>
+        <div id="memeResult" class="meme-result hidden">
+          <canvas id="memeCanvas" width="600" height="600"></canvas>
+          <br>
+          <button class="btn-pink" id="downloadMeme">⬇ Download Meme</button>
+          <button class="btn-pink" id="copyMeme">📋 Copy Caption</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="right-panel">
+      <div class="card glass">
+        <h3>⏳ Death Counter</h3>
+        <p>Find out when you'll die!</p>
+        <label>Your Birthday <input type="date" id="deathDob"/></label>
+        <label>Partner's Birthday <input type="date" id="partnerDob"/></label>
+        <button id="deathBtn" class="btn-pink">💀 Calculate</button>
+        <p id="deathResult" class="result"></p>
+      </div>
+
+      <div class="card glass">
+        <h3>💗 How Many Exes?</h3>
+        <p>Check your past!</p>
+        <div class="upload-card small" data-kind="exes">
+          <input type="file" accept="image/*" class="file-input"/>
+          <div class="preview">👤</div>
+        </div>
+        <button class="btn-pink pair-btn" data-pair="exes" disabled>Find Out ➜</button>
+        <p class="result" data-result="exes"></p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
